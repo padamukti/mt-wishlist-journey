@@ -22,6 +22,15 @@ const initialDateIdeas = [
     type: 'standard' 
   },
   { 
+    id: 'classroom', 
+    title: 'Classroom Date', 
+    description: 'Sibuk mengerjakan proposal padahal sambil mau ketemu, hehe.',
+    image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=80&w=600', 
+    isDone: true, 
+    link: 'https://drive.google.com/drive/folders/1cg9NmPyuHR2ZaRYdNLyf2kohfpMupAQW?usp=sharing', 
+    type: 'standard' 
+  },
+  { 
     id: 'movie', 
     title: 'Movie Date', 
     description: 'Popcorn, film seru, dan canda tawa yang menyenangkan.',
@@ -110,8 +119,8 @@ const initialDateIdeas = [
     title: 'Library Date', 
     description: 'Hening berdua, tersesat dalam dunia buku dan teh.',
     image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=600', 
-    isDone: false, 
-    link: '', 
+    isDone: true, 
+    link: 'https://drive.google.com/drive/folders/1LCVjyQ-BfrG9OA0CKjVl4bTmKSW-YYRg?usp=sharing', 
     type: 'standard' 
   },
   { 
@@ -211,7 +220,7 @@ const LinkModal = ({ isOpen, onClose, onSubmit, title, type }) => {
 export default function App() {
   const [dates, setDates] = useState(() => {
     // Versi local storage diubah ke v5 untuk memuat data baru 'Coffee Shop'
-    const saved = localStorage.getItem('miftah-tanzil-journey-v6'); 
+    const saved = localStorage.getItem('miftah-tanzil-journey-v7'); 
     return saved ? JSON.parse(saved) : initialDateIdeas;
   });
 
@@ -220,7 +229,7 @@ export default function App() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    localStorage.setItem('miftah-tanzil-journey-v6', JSON.stringify(dates));
+    localStorage.setItem('miftah-tanzil-journey-v7', JSON.stringify(dates));
     
     const total = dates.length;
     const completed = dates.reduce((acc, curr) => {
